@@ -772,7 +772,7 @@ function.section8Benefit<-function(data){
     # $400 Annual Flat Deduction for a disabled family
     data$disabilityDeduction<-ifelse(data$disability1==1 | data$disability2==1| data$disability3==1 | data$disability4==1 | data$disability5==1 | data$disability6==1 |
                                        data$ssdiPIA1>0 | data$ssdiPIA2>0 | data$ssdiPIA3>0 | data$ssdiPIA4>0 | data$ssdiPIA5>0 | data$ssdiPIA6>0
-                                     ,400, 0)
+                                     ,525, 0)
 
     # Calculate Medical Expense Deduction (those on SSI,SSDI, and elderly can deduct their medical expenses)
     # unreimbursed expenses that allow a disabled adult family member to be employed
