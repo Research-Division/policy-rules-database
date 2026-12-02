@@ -3552,7 +3552,7 @@ function.CCDFcopay<-function(data
     temp$FTcopay.FirstChild[temp$income>temp$Bin8Max & temp$income<=temp$Bin9Max]<-temp$CopayBin9.FirstChild[temp$income>temp$Bin8Max & temp$income<=temp$Bin9Max]
     temp$FTcopay.FirstChild[temp$income>temp$Bin9Max & temp$income<=temp$Bin10Max]<-temp$CopayBin10.FirstChild[temp$income>temp$Bin9Max & temp$income<=temp$Bin10Max]
 
-    temp$FTcopay.AdditionalChild[temp$income>0 & temp$income<=temp$Bin1Max]<-temp$CopayBin1.AdditionalChild[temp$income>0 & temp$income<=temp$Bin1Max]
+    temp$FTcopay.AdditionalChild[temp$income>=0 & temp$income<=temp$Bin1Max]<-temp$CopayBin1.AdditionalChild[temp$income>=0 & temp$income<=temp$Bin1Max]
     temp$FTcopay.AdditionalChild[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]<-temp$CopayBin2.AdditionalChild[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]
     temp$FTcopay.AdditionalChild[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]<-temp$CopayBin3.AdditionalChild[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]
     temp$FTcopay.AdditionalChild[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]<-temp$CopayBin4.AdditionalChild[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]
@@ -4351,8 +4351,7 @@ function.CCDFcopay<-function(data
   # This is 2026 rules and need to be saved for when we revert the rule year change to 2027
  
   if(FALSE){
-  if(min(data$ruleYear)>=2026){
-    data$ruleYear <- 2026
+  if(min(data$ruleYear)==2026){
     ### 2026 Set-up =====
     data$income <- data$income+data$income.gift
 
@@ -4435,11 +4434,11 @@ function.CCDFcopay<-function(data
     # Copay is a dollar amount per child
     # Daily frequency
     if(1 %in% unique(data$stateFIPS)){ # make sure that state is in the list
-
+     
       temp<-data[data$stateFIPS==1,]
       temp$numkidsInCare<-temp$numkidsincare0to4+temp$numkidsincare5to12
-
-
+      
+         
 
       #----------------------------------
       # Step 1: Assign copays
@@ -4514,93 +4513,12 @@ function.CCDFcopay<-function(data
       # Adjust for the income disregard
       temp$income<-rowMaxs(cbind((temp$income-12*temp$IncomeDisregard),0))
 
-      temp$FTcopay<-NA
-
-      temp$FTcopay[which(temp$income>=0 & temp$income<=temp$Bin1Max)]<-temp$CopayBin1[which(temp$income>=0 & temp$income<=temp$Bin1Max)]
-      temp$FTcopay[which(temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max)]<-temp$CopayBin2[which(temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max)]
-      temp$FTcopay[which(temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max)]<-temp$CopayBin3[which(temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max)]
-      temp$FTcopay[which(temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max)]<-temp$CopayBin4[which(temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max)]
-      temp$FTcopay[which(temp$income>temp$Bin4Max & temp$income<=temp$Bin5Max)]<-temp$CopayBin5[which(temp$income>temp$Bin4Max & temp$income<=temp$Bin5Max)]
-      temp$FTcopay[which(temp$income>temp$Bin5Max & temp$income<=temp$Bin6Max)]<-temp$CopayBin6[which(temp$income>temp$Bin5Max & temp$income<=temp$Bin6Max)]
-      temp$FTcopay[which(temp$income>temp$Bin6Max & temp$income<=temp$Bin7Max)]<-temp$CopayBin7[which(temp$income>temp$Bin6Max & temp$income<=temp$Bin7Max)]
-      temp$FTcopay[which(temp$income>temp$Bin7Max & temp$income<=temp$Bin8Max)]<-temp$CopayBin8[which(temp$income>temp$Bin7Max & temp$income<=temp$Bin8Max)]
-      temp$FTcopay[which(temp$income>temp$Bin8Max & temp$income<=temp$Bin9Max)]<-temp$CopayBin9[which(temp$income>temp$Bin8Max & temp$income<=temp$Bin9Max)]
-      temp$FTcopay[which(temp$income>temp$Bin9Max & temp$income<=temp$Bin10Max)]<-temp$CopayBin10[which(temp$income>temp$Bin9Max & temp$income<=temp$Bin10Max)]
-      temp$FTcopay[which(temp$income>temp$Bin10Max & temp$income<=temp$Bin11Max)]<-temp$CopayBin11[which(temp$income>temp$Bin10Max & temp$income<=temp$Bin11Max)]
-      temp$FTcopay[which(temp$income>temp$Bin11Max & temp$income<=temp$Bin12Max)]<-temp$CopayBin12[which(temp$income>temp$Bin11Max & temp$income<=temp$Bin12Max)]
-      temp$FTcopay[which(temp$income>temp$Bin12Max & temp$income<=temp$Bin13Max)]<-temp$CopayBin13[which(temp$income>temp$Bin12Max & temp$income<=temp$Bin13Max)]
-      temp$FTcopay[which(temp$income>temp$Bin13Max & temp$income<=temp$Bin14Max)]<-temp$CopayBin14[which(temp$income>temp$Bin13Max & temp$income<=temp$Bin14Max)]
-      temp$FTcopay[which(temp$income>temp$Bin14Max & temp$income<=temp$Bin15Max)]<-temp$CopayBin15[which(temp$income>temp$Bin14Max & temp$income<=temp$Bin15Max)]
-      temp$FTcopay[which(temp$income>temp$Bin15Max & temp$income<=temp$Bin16Max)]<-temp$CopayBin16[which(temp$income>temp$Bin15Max & temp$income<=temp$Bin16Max)]
-      temp$FTcopay[which(temp$income>temp$Bin16Max & temp$income<=temp$Bin17Max)]<-temp$CopayBin17[which(temp$income>temp$Bin16Max & temp$income<=temp$Bin17Max)]
-      temp$FTcopay[which(temp$income>temp$Bin17Max & temp$income<=temp$Bin18Max)]<-temp$CopayBin18[which(temp$income>temp$Bin17Max & temp$income<=temp$Bin18Max)]
-      temp$FTcopay[which(temp$income>temp$Bin18Max & temp$income<=temp$Bin19Max)]<-temp$CopayBin19[which(temp$income>temp$Bin18Max & temp$income<=temp$Bin19Max)]
-      temp$FTcopay[which(temp$income>temp$Bin19Max & temp$income<=temp$Bin20Max)]<-temp$CopayBin20[which(temp$income>temp$Bin19Max & temp$income<=temp$Bin20Max)]
-      temp$FTcopay[which(temp$income>temp$Bin20Max & temp$income<=temp$Bin21Max)]<-temp$CopayBin21[which(temp$income>temp$Bin20Max & temp$income<=temp$Bin21Max)]
-      temp$FTcopay[which(temp$income>temp$Bin21Max & temp$income<=temp$Bin22Max)]<-temp$CopayBin22[which(temp$income>temp$Bin21Max & temp$income<=temp$Bin22Max)]
-      temp$FTcopay[which(temp$income>temp$Bin22Max & temp$income<=temp$Bin23Max)]<-temp$CopayBin23[which(temp$income>temp$Bin22Max & temp$income<=temp$Bin23Max)]
-      temp$FTcopay[which(temp$income>temp$Bin23Max & temp$income<=temp$Bin24Max)]<-temp$CopayBin24[which(temp$income>temp$Bin23Max & temp$income<=temp$Bin24Max)]
-      temp$FTcopay[which(temp$income>temp$Bin24Max & temp$income<=temp$Bin25Max)]<-temp$CopayBin25[which(temp$income>temp$Bin24Max & temp$income<=temp$Bin25Max)]
-      temp$FTcopay[which(temp$income>temp$Bin25Max & temp$income<=temp$Bin26Max)]<-temp$CopayBin26[which(temp$income>temp$Bin25Max & temp$income<=temp$Bin26Max)]
-      temp$FTcopay[which(temp$income>temp$Bin26Max & temp$income<=temp$Bin27Max)]<-temp$CopayBin27[which(temp$income>temp$Bin26Max & temp$income<=temp$Bin27Max)]
-      temp$FTcopay[which(temp$income>temp$Bin27Max & temp$income<=temp$Bin28Max)]<-temp$CopayBin28[which(temp$income>temp$Bin27Max & temp$income<=temp$Bin28Max)]
-      temp$FTcopay[which(temp$income>temp$Bin28Max & temp$income<=temp$Bin29Max)]<-temp$CopayBin29[which(temp$income>temp$Bin28Max & temp$income<=temp$Bin29Max)]
-      temp$FTcopay[which(temp$income>temp$Bin29Max & temp$income<=temp$Bin30Max)]<-temp$CopayBin30[which(temp$income>temp$Bin29Max & temp$income<=temp$Bin30Max)]
-      temp$FTcopay[which(temp$income>temp$Bin30Max & temp$income<=temp$Bin31Max)]<-temp$CopayBin31[which(temp$income>temp$Bin30Max & temp$income<=temp$Bin31Max)]
-      temp$FTcopay[which(temp$income>temp$Bin31Max & temp$income<=temp$Bin32Max)]<-temp$CopayBin32[which(temp$income>temp$Bin31Max & temp$income<=temp$Bin32Max)]
-      temp$FTcopay[which(temp$income>temp$Bin32Max & temp$income<=temp$Bin33Max)]<-temp$CopayBin33[which(temp$income>temp$Bin32Max & temp$income<=temp$Bin33Max)]
-      temp$FTcopay[which(temp$income>temp$Bin33Max & temp$income<=temp$Bin34Max)]<-temp$CopayBin34[which(temp$income>temp$Bin33Max & temp$income<=temp$Bin34Max)]
-      temp$FTcopay[which(temp$income>temp$Bin34Max & temp$income<=temp$Bin35Max)]<-temp$CopayBin35[which(temp$income>temp$Bin34Max & temp$income<=temp$Bin35Max)]
-      temp$FTcopay[which(temp$income>temp$Bin35Max & temp$income<=temp$Bin36Max)]<-temp$CopayBin36[which(temp$income>temp$Bin35Max & temp$income<=temp$Bin36Max)]
-      temp$FTcopay[which(temp$income>temp$Bin36Max & temp$income<=temp$Bin37Max)]<-temp$CopayBin37[which(temp$income>temp$Bin36Max & temp$income<=temp$Bin37Max)]
-      temp$FTcopay[which(temp$income>temp$Bin37Max & temp$income<=temp$Bin38Max)]<-temp$CopayBin38[which(temp$income>temp$Bin37Max & temp$income<=temp$Bin38Max)]
-      temp$FTcopay[which(temp$income>temp$Bin38Max & temp$income<=temp$Bin39Max)]<-temp$CopayBin39[which(temp$income>temp$Bin38Max & temp$income<=temp$Bin39Max)]
-      temp$FTcopay[which(temp$income>temp$Bin39Max & temp$income<=temp$Bin40Max)]<-temp$CopayBin40[which(temp$income>temp$Bin39Max & temp$income<=temp$Bin40Max)]
-      temp$FTcopay[which(temp$income>temp$Bin40Max & temp$income<=temp$Bin41Max)]<-temp$CopayBin41[which(temp$income>temp$Bin40Max & temp$income<=temp$Bin41Max)]
-      temp$FTcopay[which(temp$income>temp$Bin41Max & temp$income<=temp$Bin42Max)]<-temp$CopayBin42[which(temp$income>temp$Bin41Max & temp$income<=temp$Bin42Max)]
-      temp$FTcopay[which(temp$income>temp$Bin42Max & temp$income<=temp$Bin43Max)]<-temp$CopayBin43[which(temp$income>temp$Bin42Max & temp$income<=temp$Bin43Max)]
-      temp$FTcopay[which(temp$income>temp$Bin43Max & temp$income<=temp$Bin44Max)]<-temp$CopayBin44[which(temp$income>temp$Bin43Max & temp$income<=temp$Bin44Max)]
-      temp$FTcopay[which(temp$income>temp$Bin44Max & temp$income<=temp$Bin45Max)]<-temp$CopayBin45[which(temp$income>temp$Bin44Max & temp$income<=temp$Bin45Max)]
-      temp$FTcopay[which(temp$income>temp$Bin45Max & temp$income<=temp$Bin46Max)]<-temp$CopayBin46[which(temp$income>temp$Bin45Max & temp$income<=temp$Bin46Max)]
-      temp$FTcopay[which(temp$income>temp$Bin46Max & temp$income<=temp$Bin47Max)]<-temp$CopayBin47[which(temp$income>temp$Bin46Max & temp$income<=temp$Bin47Max)]
-      temp$FTcopay[which(temp$income>temp$Bin47Max & temp$income<=temp$Bin48Max)]<-temp$CopayBin48[which(temp$income>temp$Bin47Max & temp$income<=temp$Bin48Max)]
-      temp$FTcopay[which(temp$income>temp$Bin48Max & temp$income<=temp$Bin49Max)]<-temp$CopayBin49[which(temp$income>temp$Bin48Max & temp$income<=temp$Bin49Max)]
-      temp$FTcopay[which(temp$income>temp$Bin49Max & temp$income<=temp$Bin50Max)]<-temp$CopayBin50[which(temp$income>temp$Bin49Max & temp$income<=temp$Bin50Max)]
-      temp$FTcopay[which(temp$income>temp$Bin50Max & temp$income<=temp$Bin51Max)]<-temp$CopayBin51[which(temp$income>temp$Bin50Max & temp$income<=temp$Bin51Max)]
-      temp$FTcopay[which(temp$income>temp$Bin51Max & temp$income<=temp$Bin52Max)]<-temp$CopayBin52[which(temp$income>temp$Bin51Max & temp$income<=temp$Bin52Max)]
-      temp$FTcopay[which(temp$income>temp$Bin52Max & temp$income<=temp$Bin53Max)]<-temp$CopayBin53[which(temp$income>temp$Bin52Max & temp$income<=temp$Bin53Max)]
-      temp$FTcopay[which(temp$income>temp$Bin53Max & temp$income<=temp$Bin54Max)]<-temp$CopayBin54[which(temp$income>temp$Bin53Max & temp$income<=temp$Bin54Max)]
-      temp$FTcopay[which(temp$income>temp$Bin54Max & temp$income<=temp$Bin55Max)]<-temp$CopayBin55[which(temp$income>temp$Bin54Max & temp$income<=temp$Bin55Max)]
-      temp$FTcopay[which(temp$income>temp$Bin55Max & temp$income<=temp$Bin56Max)]<-temp$CopayBin56[which(temp$income>temp$Bin55Max & temp$income<=temp$Bin56Max)]
-      temp$FTcopay[which(temp$income>temp$Bin56Max & temp$income<=temp$Bin57Max)]<-temp$CopayBin57[which(temp$income>temp$Bin56Max & temp$income<=temp$Bin57Max)]
-      temp$FTcopay[which(temp$income>temp$Bin57Max & temp$income<=temp$Bin58Max)]<-temp$CopayBin58[which(temp$income>temp$Bin57Max & temp$income<=temp$Bin58Max)]
-      temp$FTcopay[which(temp$income>temp$Bin58Max & temp$income<=temp$Bin59Max)]<-temp$CopayBin59[which(temp$income>temp$Bin58Max & temp$income<=temp$Bin59Max)]
-      temp$FTcopay[which(temp$income>temp$Bin59Max & temp$income<=temp$Bin60Max)]<-temp$CopayBin60[which(temp$income>temp$Bin59Max & temp$income<=temp$Bin60Max)]
-      temp$FTcopay[which(temp$income>temp$Bin60Max & temp$income<=temp$Bin61Max)]<-temp$CopayBin61[which(temp$income>temp$Bin60Max & temp$income<=temp$Bin61Max)]
-      temp$FTcopay[which(temp$income>temp$Bin61Max & temp$income<=temp$Bin62Max)]<-temp$CopayBin62[which(temp$income>temp$Bin61Max & temp$income<=temp$Bin62Max)]
-      temp$FTcopay[which(temp$income>temp$Bin62Max & temp$income<=temp$Bin63Max)]<-temp$CopayBin63[which(temp$income>temp$Bin62Max & temp$income<=temp$Bin63Max)]
-      temp$FTcopay[which(temp$income>temp$Bin63Max & temp$income<=temp$Bin64Max)]<-temp$CopayBin64[which(temp$income>temp$Bin63Max & temp$income<=temp$Bin64Max)]
-      temp$FTcopay[which(temp$income>temp$Bin64Max & temp$income<=temp$Bin65Max)]<-temp$CopayBin65[which(temp$income>temp$Bin64Max & temp$income<=temp$Bin65Max)]
-      temp$FTcopay[which(temp$income>temp$Bin65Max & temp$income<=temp$Bin66Max)]<-temp$CopayBin66[which(temp$income>temp$Bin65Max & temp$income<=temp$Bin66Max)]
-      temp$FTcopay[which(temp$income>temp$Bin66Max & temp$income<=temp$Bin67Max)]<-temp$CopayBin67[which(temp$income>temp$Bin66Max & temp$income<=temp$Bin67Max)]
-      temp$FTcopay[which(temp$income>temp$Bin67Max & temp$income<=temp$Bin68Max)]<-temp$CopayBin68[which(temp$income>temp$Bin67Max & temp$income<=temp$Bin68Max)]
-      temp$FTcopay[which(temp$income>temp$Bin68Max & temp$income<=temp$Bin69Max)]<-temp$CopayBin69[which(temp$income>temp$Bin68Max & temp$income<=temp$Bin69Max)]
-      temp$FTcopay[which(temp$income>temp$Bin69Max & temp$income<=temp$Bin70Max)]<-temp$CopayBin70[which(temp$income>temp$Bin69Max & temp$income<=temp$Bin70Max)]
-      temp$FTcopay[which(temp$income>temp$Bin70Max & temp$income<=temp$Bin71Max)]<-temp$CopayBin71[which(temp$income>temp$Bin70Max & temp$income<=temp$Bin71Max)]
-      temp$FTcopay[which(temp$income>temp$Bin71Max & temp$income<=temp$Bin72Max)]<-temp$CopayBin72[which(temp$income>temp$Bin71Max & temp$income<=temp$Bin72Max)]
-      temp$FTcopay[which(temp$income>temp$Bin72Max & temp$income<=temp$Bin73Max)]<-temp$CopayBin73[which(temp$income>temp$Bin72Max & temp$income<=temp$Bin73Max)]
-      temp$FTcopay[which(temp$income>temp$Bin73Max & temp$income<=temp$Bin74Max)]<-temp$CopayBin74[which(temp$income>temp$Bin73Max & temp$income<=temp$Bin74Max)]
-      temp$FTcopay[which(temp$income>temp$Bin74Max & temp$income<=temp$Bin75Max)]<-temp$CopayBin75[which(temp$income>temp$Bin74Max & temp$income<=temp$Bin75Max)]
-      temp$FTcopay[which(temp$income>temp$Bin75Max & temp$income<=temp$Bin76Max)]<-temp$CopayBin76[which(temp$income>temp$Bin75Max & temp$income<=temp$Bin76Max)]
-      temp$FTcopay[which(temp$income>temp$Bin76Max & temp$income<=temp$Bin77Max)]<-temp$CopayBin77[which(temp$income>temp$Bin76Max & temp$income<=temp$Bin77Max)]
-      temp$FTcopay[which(temp$income>temp$Bin77Max & temp$income<=temp$Bin78Max)]<-temp$CopayBin78[which(temp$income>temp$Bin77Max & temp$income<=temp$Bin78Max)]
-      temp$FTcopay[which(temp$income>temp$Bin78Max & temp$income<=temp$Bin79Max)]<-temp$CopayBin79[which(temp$income>temp$Bin78Max & temp$income<=temp$Bin79Max)]
-      temp$FTcopay[which(temp$income>temp$Bin79Max & temp$income<=temp$Bin80Max)]<-temp$CopayBin80[which(temp$income>temp$Bin79Max & temp$income<=temp$Bin80Max)]
-      temp$FTcopay[which(temp$income>temp$Bin80Max & temp$income<=temp$Bin81Max)]<-temp$CopayBin81[which(temp$income>temp$Bin80Max & temp$income<=temp$Bin81Max)]
-      temp$FTcopay[which(temp$income>temp$Bin81Max & temp$income<=temp$Bin82Max)]<-temp$CopayBin82[which(temp$income>temp$Bin81Max & temp$income<=temp$Bin82Max)]
-      temp$FTcopay[which(temp$income>temp$Bin82Max & temp$income<=temp$Bin83Max)]<-temp$CopayBin83[which(temp$income>temp$Bin82Max & temp$income<=temp$Bin83Max)]
-      temp$FTcopay[which(temp$income>temp$Bin83Max & temp$income<=temp$Bin84Max)]<-temp$CopayBin84[which(temp$income>temp$Bin83Max & temp$income<=temp$Bin84Max)]
-      temp$FTcopay[which(temp$income>temp$Bin84Max & temp$income<=temp$Bin85Max)]<-temp$CopayBin85[which(temp$income>temp$Bin84Max & temp$income<=temp$Bin85Max)]
+      # CopayBin<N> is the copay as a share of gross income (0.01..0.09), stepping with the
+      # family's percent of Alaska's SMI; Bin<N>Max are annual dollar thresholds per family size
+      # (7 steps from the October 2026 schedule, 9 before). Monthly copay = share x monthly
+      # income rounded half up to the dollar, as on the state's chart.
+      temp$copayShare<-function.CCDFbinCopay(temp)
+      temp$FTcopay<-floor(temp$copayShare*temp$income/12+0.5)
 
       # Apply asset test
       subset<-temp$totalassets > temp$AssetTest
@@ -4643,7 +4561,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==4,]
 
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -4703,7 +4621,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==5,]
 
-
+      
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -4760,7 +4678,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==6,]
 
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -4835,7 +4753,7 @@ function.CCDFcopay<-function(data
 
       temp$numkidsInCare<-temp$numkidsincare0to4+temp$numkidsincare5to12
 
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -4900,7 +4818,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==9,]
 
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -4953,7 +4871,7 @@ function.CCDFcopay<-function(data
 
       temp <- data[data$stateFIPS==10,]
 
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -5007,7 +4925,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==11,]
 
-
+    
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -5129,8 +5047,8 @@ function.CCDFcopay<-function(data
     if(12 %in% unique(data$stateFIPS)){ # make sure that state is in the list
 
       temp<-data[data$stateFIPS==12,]
-
-
+      
+   
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -5231,7 +5149,7 @@ function.CCDFcopay<-function(data
       # }
 
       temp<-data[data$stateFIPS==13,]
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -5357,7 +5275,7 @@ function.CCDFcopay<-function(data
 
       temp$numkidsInCare<-temp$numkidsincare0to4+temp$numkidsincare5to12
 
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -5444,7 +5362,7 @@ function.CCDFcopay<-function(data
 
       temp$numkidsInCare<-temp$numkidsincare0to4+temp$numkidsincare5to12
       #
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -5599,7 +5517,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==18,]
 
-
+    
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -5666,7 +5584,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==20,]
 
-
+    
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -5734,12 +5652,14 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==21,]
 
+      temp$numkidsInCare<-temp$numkidsincare0to4+temp$numkidsincare5to12
+
 
 
       #----------------------------------``
       # Step 1: Assign copays
       #----------------------------------
-      temp<-left_join(temp, ccdfData_KY, by=c("ruleYear", "stateFIPS", "AKorHI", "famsize"))
+      temp<-function.CCDFjoinByYear(temp, ccdfData_KY, c("ruleYear", "stateFIPS", "AKorHI", "famsize"), "numkidsInCare") # kids key only for rule years whose rows carry it (2025)
 
       # Adjust for the income disregard
       temp$income<-rowMaxs(cbind((temp$income-12*temp$IncomeDisregard),0))
@@ -5829,7 +5749,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==22,]
 
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -5892,7 +5812,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==23,]
 
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -5960,50 +5880,47 @@ function.CCDFcopay<-function(data
       temp<-data[data$stateFIPS==24,]
 
       temp$numkidsInCare<-temp$numkidsincare0to4+temp$numkidsincare5to12
-
-
+      
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
-      temp<-left_join(temp, ccdfData_MD, by=c("stateFIPS", "AKorHI", "famsize", "numkidsInCare", "ruleYear"))
-
+      # Rule years whose sheet rows carry numkidsInCare (through the true 2026 rules) have one row
+      # per family size and number of children in care; from the October 2026 schedule on the copay
+      # depends on family income only and the rows have no numkidsInCare. Join each rule year on
+      # the keys its rows carry, keeping the row order for the merge back.
+      temp<-function.CCDFjoinByYear(temp, ccdfData_MD, c("stateFIPS", "AKorHI", "famsize", "ruleYear"), "numkidsInCare")
+      
       # Adjust for the income disregard
       temp$income<-rowMaxs(cbind((temp$income-12*temp$IncomeDisregard),0))
-
-      temp$FTcopay<-NA
-
-      temp$FTcopay[temp$income>=0 & temp$income<=temp$Bin1Max]<-temp$CopayBin1_RegionBC[temp$income>=0 & temp$income<=temp$Bin1Max]
-      temp$FTcopay[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]<-temp$CopayBin2_RegionBC[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]
-      temp$FTcopay[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]<-temp$CopayBin3_RegionBC[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]
-      temp$FTcopay[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]<-temp$CopayBin4_RegionBC[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]
-      temp$FTcopay[temp$income>temp$Bin4Max & temp$income<=temp$Bin5Max]<-temp$CopayBin5_RegionBC[temp$income>temp$Bin4Max & temp$income<=temp$Bin5Max]
-      temp$FTcopay[temp$income>temp$Bin5Max & temp$income<=temp$Bin6Max]<-temp$CopayBin6_RegionBC[temp$income>temp$Bin5Max & temp$income<=temp$Bin6Max]
-      temp$FTcopay[temp$income>temp$Bin6Max & temp$income<=temp$Bin7Max]<-temp$CopayBin7_RegionBC[temp$income>temp$Bin6Max & temp$income<=temp$Bin7Max]
-      temp$FTcopay[temp$income>temp$Bin7Max & temp$income<=temp$Bin8Max]<-temp$CopayBin8_RegionBC[temp$income>temp$Bin7Max & temp$income<=temp$Bin8Max]
-      temp$FTcopay[temp$income>temp$Bin8Max & temp$income<=temp$Bin9Max]<-temp$CopayBin9_RegionBC[temp$income>temp$Bin8Max & temp$income<=temp$Bin9Max]
-      temp$FTcopay[temp$income>temp$Bin9Max & temp$income<=temp$Bin10Max]<-temp$CopayBin10_RegionBC[temp$income>temp$Bin9Max & temp$income<=temp$Bin10Max]
-      temp$FTcopay[temp$income>temp$Bin10Max & temp$income<=temp$Bin11Max]<-temp$CopayBin11_RegionBC[temp$income>temp$Bin10Max & temp$income<=temp$Bin11Max]
-
+      
+      # CopayBin<N>_RegionBC holds the statewide weekly copay (11 bins through the true 2026 rules,
+      # 12 from the October 2026 schedule on)
+      temp$FTcopay<-function.CCDFbinCopay(temp, copaySuffix="_RegionBC")
+      
       # Apply asset test
       subset<-temp$totalassets > temp$AssetTest
       temp$FTcopay[subset]<-NA_real_
-
+      
       #----------------------------------
       # Step 2: Calculate total copays
       #----------------------------------
-
+      
+      # Calculate total copay (52 weeks needed)
+      temp$totcopay <- temp$FTcopay*52
+      
+      # Cap at CopayCapShareOfIncome of annual income where the sheet carries a cap (7% from the
+      # October 2026 schedule on)
+      if("CopayCapShareOfIncome" %in% names(temp)){
+        capped<-which(!is.na(temp$CopayCapShareOfIncome) & !is.na(temp$totcopay))
+        temp$totcopay[capped]<-pmin(temp$totcopay[capped], temp$CopayCapShareOfIncome[capped]*temp$income[capped])
+      }
+      
       # Set copay to zero if no children
       temp$totcopay[temp$numkidsincare0to4+temp$numkidsincare5to12==0]<-0
-
-      # Calculate total copay (12 months needed)
-      temp$FTcopay[!is.na(temp$FTcopay)]<-as.numeric(temp$FTcopay[!is.na(temp$FTcopay)])
-
+      
       temp$totcopay[is.na(temp$FTcopay)]<-NA
       # Note: code produces NAs for a good reason, because family is ineligible for CCDF
       # Copay is NOT zero for ineligible, but there are people who pay 0 copay
-
-      # Make sure the variables names are the same
-      temp$totcopay <- temp$FTcopay*52 #totcopay is initilaized to NA in beginning
 
       # Adjust overage depending on whether states allow to charge it
       temp$childcare.overage[temp$OverageOption=="No"]<-0
@@ -6024,14 +5941,14 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==25,]
 
-
+      
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
 
       temp<-left_join(temp, ccdfData_MA, by=c("stateFIPS", "AKorHI", "famsize", "ruleYear"))
 
-
+    
       temp$FTcopay<-NA
 
       temp$FTcopay[temp$income>=0 & temp$income<=temp$Bin1Max]<-temp$CopayBin1[temp$income>=0 & temp$income<=temp$Bin1Max]
@@ -6112,7 +6029,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==26,]
 
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -6169,7 +6086,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==27,]
 
-
+    
       #
       #----------------------------------
       # Step 1: Assign copays
@@ -6179,41 +6096,7 @@ function.CCDFcopay<-function(data
       # Adjust for the income disregard
       temp$income<-rowMaxs(cbind((temp$income-12*temp$IncomeDisregard),0))
 
-      temp$FTcopay<-NA
-
-      temp$FTcopay[temp$income>=0 & temp$income<=temp$Bin1Max]<-temp$CopayBin1[temp$income>=0 & temp$income<=temp$Bin1Max]
-      temp$FTcopay[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]<-temp$CopayBin2[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]
-      temp$FTcopay[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]<-temp$CopayBin3[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]
-      temp$FTcopay[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]<-temp$CopayBin4[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]
-      temp$FTcopay[temp$income>temp$Bin4Max & temp$income<=temp$Bin5Max]<-temp$CopayBin5[temp$income>temp$Bin4Max & temp$income<=temp$Bin5Max]
-      temp$FTcopay[temp$income>temp$Bin5Max & temp$income<=temp$Bin6Max]<-temp$CopayBin6[temp$income>temp$Bin5Max & temp$income<=temp$Bin6Max]
-      temp$FTcopay[temp$income>temp$Bin6Max & temp$income<=temp$Bin7Max]<-temp$CopayBin7[temp$income>temp$Bin6Max & temp$income<=temp$Bin7Max]
-      temp$FTcopay[temp$income>temp$Bin7Max & temp$income<=temp$Bin8Max]<-temp$CopayBin8[temp$income>temp$Bin7Max & temp$income<=temp$Bin8Max]
-      temp$FTcopay[temp$income>temp$Bin8Max & temp$income<=temp$Bin9Max]<-temp$CopayBin9[temp$income>temp$Bin8Max & temp$income<=temp$Bin9Max]
-      temp$FTcopay[temp$income>temp$Bin9Max & temp$income<=temp$Bin10Max]<-temp$CopayBin10[temp$income>temp$Bin9Max & temp$income<=temp$Bin10Max]
-      temp$FTcopay[temp$income>temp$Bin10Max & temp$income<=temp$Bin11Max]<-temp$CopayBin11[temp$income>temp$Bin10Max & temp$income<=temp$Bin11Max]
-      temp$FTcopay[temp$income>temp$Bin11Max & temp$income<=temp$Bin12Max]<-temp$CopayBin12[temp$income>temp$Bin11Max & temp$income<=temp$Bin12Max]
-      temp$FTcopay[temp$income>temp$Bin12Max & temp$income<=temp$Bin13Max]<-temp$CopayBin13[temp$income>temp$Bin12Max & temp$income<=temp$Bin13Max]
-      temp$FTcopay[temp$income>temp$Bin13Max & temp$income<=temp$Bin14Max]<-temp$CopayBin14[temp$income>temp$Bin13Max & temp$income<=temp$Bin14Max]
-      temp$FTcopay[temp$income>temp$Bin14Max & temp$income<=temp$Bin15Max]<-temp$CopayBin15[temp$income>temp$Bin14Max & temp$income<=temp$Bin15Max]
-      temp$FTcopay[temp$income>temp$Bin15Max & temp$income<=temp$Bin16Max]<-temp$CopayBin16[temp$income>temp$Bin15Max & temp$income<=temp$Bin16Max]
-      temp$FTcopay[temp$income>temp$Bin16Max & temp$income<=temp$Bin17Max]<-temp$CopayBin17[temp$income>temp$Bin16Max & temp$income<=temp$Bin17Max]
-      temp$FTcopay[temp$income>temp$Bin17Max & temp$income<=temp$Bin18Max]<-temp$CopayBin18[temp$income>temp$Bin17Max & temp$income<=temp$Bin18Max]
-      temp$FTcopay[temp$income>temp$Bin18Max & temp$income<=temp$Bin19Max]<-temp$CopayBin19[temp$income>temp$Bin18Max & temp$income<=temp$Bin19Max]
-      temp$FTcopay[temp$income>temp$Bin19Max & temp$income<=temp$Bin20Max]<-temp$CopayBin20[temp$income>temp$Bin19Max & temp$income<=temp$Bin20Max]
-      temp$FTcopay[temp$income>temp$Bin20Max & temp$income<=temp$Bin21Max]<-temp$CopayBin21[temp$income>temp$Bin20Max & temp$income<=temp$Bin21Max]
-      temp$FTcopay[temp$income>temp$Bin21Max & temp$income<=temp$Bin22Max]<-temp$CopayBin22[temp$income>temp$Bin21Max & temp$income<=temp$Bin22Max]
-      temp$FTcopay[temp$income>temp$Bin22Max & temp$income<=temp$Bin23Max]<-temp$CopayBin23[temp$income>temp$Bin22Max & temp$income<=temp$Bin23Max]
-      temp$FTcopay[temp$income>temp$Bin23Max & temp$income<=temp$Bin24Max]<-temp$CopayBin24[temp$income>temp$Bin23Max & temp$income<=temp$Bin24Max]
-      temp$FTcopay[temp$income>temp$Bin24Max & temp$income<=temp$Bin25Max]<-temp$CopayBin25[temp$income>temp$Bin24Max & temp$income<=temp$Bin25Max]
-      temp$FTcopay[temp$income>temp$Bin25Max & temp$income<=temp$Bin26Max]<-temp$CopayBin26[temp$income>temp$Bin25Max & temp$income<=temp$Bin26Max]
-      temp$FTcopay[temp$income>temp$Bin26Max & temp$income<=temp$Bin27Max]<-temp$CopayBin27[temp$income>temp$Bin26Max & temp$income<=temp$Bin27Max]
-      temp$FTcopay[temp$income>temp$Bin27Max & temp$income<=temp$Bin28Max]<-temp$CopayBin28[temp$income>temp$Bin27Max & temp$income<=temp$Bin28Max]
-      temp$FTcopay[temp$income>temp$Bin28Max & temp$income<=temp$Bin29Max]<-temp$CopayBin29[temp$income>temp$Bin28Max & temp$income<=temp$Bin29Max]
-      temp$FTcopay[temp$income>temp$Bin29Max & temp$income<=temp$Bin30Max]<-temp$CopayBin30[temp$income>temp$Bin29Max & temp$income<=temp$Bin30Max]
-      temp$FTcopay[temp$income>temp$Bin30Max & temp$income<=temp$Bin31Max]<-temp$CopayBin31[temp$income>temp$Bin30Max & temp$income<=temp$Bin31Max]
-      temp$FTcopay[temp$income>temp$Bin31Max & temp$income<=temp$Bin32Max]<-temp$CopayBin32[temp$income>temp$Bin31Max & temp$income<=temp$Bin32Max]
-      #temp$FTcopay[temp$income>temp$Bin32Max & temp$income<=temp$Bin33Max]<-temp$CopayBin33[temp$income>temp$Bin32Max & temp$income<=temp$Bin33Max]
+      temp$FTcopay<-function.CCDFbinCopay(temp)
 
 
       # Apply asset test
@@ -6247,7 +6130,7 @@ function.CCDFcopay<-function(data
 
 
     # MISSISSIPPI
-
+   
     if(28 %in% unique(data$stateFIPS)){ # make sure that state is in the list
 
       ccdfData_MS$stateFIPS <- 28
@@ -6457,7 +6340,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==30,]
 
-
+      
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -6530,7 +6413,7 @@ function.CCDFcopay<-function(data
 
       temp <- data[data$stateFIPS==31,]
 
-
+      
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -6587,7 +6470,7 @@ function.CCDFcopay<-function(data
       #  providercost_NV$stateFIPS <- 32
 
 
-
+     
 
 
 
@@ -6792,24 +6675,13 @@ function.CCDFcopay<-function(data
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
+      
 
-
-      temp<-left_join(temp, ccdfData_NV, by=c("stateFIPS","stateName", "famsize", "countyortownName", "AKorHI", "ruleYear"))
+      temp<-function.CCDFjoinByYear(temp, ccdfData_NV, c("stateFIPS","stateName", "famsize", "AKorHI", "ruleYear"), "countyortownName") # county key only for rule years whose rows carry counties (statewide since 2026-11-20)
 
       temp$income<-rowMaxs(cbind((temp$income-12*temp$IncomeDisregard),0))
 
-      temp$FTcopay<-NA
-
-      temp$FTcopay[temp$income>=0 & temp$income<=temp$Bin1Max]<-temp$ShareofCost1[temp$income>=0 & temp$income<=temp$Bin1Max]
-      temp$FTcopay[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]<-temp$ShareofCost2[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]
-      temp$FTcopay[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]<-temp$ShareofCost3[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]
-      temp$FTcopay[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]<-temp$ShareofCost4[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]
-      temp$FTcopay[temp$income>temp$Bin4Max & temp$income<=temp$Bin5Max]<-temp$ShareofCost5[temp$income>temp$Bin4Max & temp$income<=temp$Bin5Max]
-      temp$FTcopay[temp$income>temp$Bin5Max & temp$income<=temp$Bin6Max]<-temp$ShareofCost6[temp$income>temp$Bin5Max & temp$income<=temp$Bin6Max]
-      temp$FTcopay[temp$income>temp$Bin6Max & temp$income<=temp$Bin7Max]<-temp$ShareofCost7[temp$income>temp$Bin6Max & temp$income<=temp$Bin7Max]
-      temp$FTcopay[temp$income>temp$Bin7Max & temp$income<=temp$Bin8Max]<-temp$ShareofCost8[temp$income>temp$Bin7Max & temp$income<=temp$Bin8Max]
-      temp$FTcopay[temp$income>temp$Bin8Max & temp$income<=temp$Bin9Max]<-temp$ShareofCost9[temp$income>temp$Bin8Max & temp$income<=temp$Bin9Max]
-      temp$FTcopay[temp$income>temp$Bin9Max & temp$income<=temp$Bin10Max]<-temp$ShareofCost10[temp$income>temp$Bin9Max & temp$income<=temp$Bin10Max]
+      temp$FTcopay<-function.CCDFbinCopay(temp)
 
       # Apply asset test
       subset<-temp$totalassets > temp$AssetTest
@@ -6818,9 +6690,9 @@ function.CCDFcopay<-function(data
       #----------------------------------
       # Step 2: Calculate total copays
       #----------------------------------
-      temp$totcopay[temp$ruleYear<=2022] <- temp$annualCost[temp$ruleYear<=2022]*(1-temp$FTcopay[temp$ruleYear<=2022])
-
-      temp$totcopay[temp$ruleYear>=2023] <- temp$income[temp$ruleYear>=2023]*temp$FTcopay[temp$ruleYear>=2023]
+      # CopayBin<N> is a flat monthly copay ($0/$90/$150 by SMI tier); ShareofCost<N> is no
+      # longer used (the sheets carry zeros)
+      temp$totcopay<-temp$FTcopay*12
 
 
 
@@ -6853,7 +6725,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==35,]
 
-
+    
       #
       #----------------------------------
       # Step 1: Assign copays
@@ -6905,7 +6777,7 @@ function.CCDFcopay<-function(data
 
       temp <- data[data$stateFIPS==33,]
 
-
+      
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -6966,14 +6838,13 @@ function.CCDFcopay<-function(data
     # NEW JERSEY ----
 
     if(34 %in% unique(data$stateFIPS)){ # make sure that state is in the list
-
+  
       ccdfData_NJ$stateFIPS <- 34
 
       temp<-data[data$stateFIPS==34,]
 
       temp$numkidsInCare<-temp$numkidsincare0to4+temp$numkidsincare5to12
 
-      test <<- temp
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -6983,10 +6854,10 @@ function.CCDFcopay<-function(data
       temp$income<-rowMaxs(cbind((temp$income-12*temp$IncomeDisregard),0))
 
       temp$FTcopay<-NA
-      # Copays are based on a percentage of income
+      # Copays are based on a percentage of income 
       temp$FTcopay[temp$income>=0 & temp$income<=temp$Bin1Max]<-temp$CopayBin1[temp$income>=0 & temp$income<=temp$Bin1Max]*temp$income[temp$income>=0 & temp$income<=temp$Bin1Max]
       temp$FTcopay[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]<-temp$CopayBin2[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]*temp$income[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]
-
+      
 
       # Apply asset test
       subset<-temp$totalassets > temp$AssetTest
@@ -7032,7 +6903,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==37,]
 
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -7043,7 +6914,7 @@ function.CCDFcopay<-function(data
 
       temp$FTcopay<-NA
 
-      temp$FTcopay[temp$income>=0 & temp$income<=temp$Bin1]<-temp$CopayBin1_MaxFractionofIncome[temp$income>=0 & temp$income<=temp$Bin1]
+      temp$FTcopay[temp$income>=0 & temp$income<=temp$Bin1]<-temp$CopayBin1_MaxFractionOfIncome[temp$income>=0 & temp$income<=temp$Bin1]
 
       # Apply asset test
       subset<-temp$totalassets > temp$AssetTest
@@ -7080,7 +6951,7 @@ function.CCDFcopay<-function(data
 
       temp <- data[data$stateFIPS==38,]
 
-
+      
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -7088,49 +6959,7 @@ function.CCDFcopay<-function(data
 
       temp$income<-rowMaxs(cbind((temp$income-12*temp$IncomeDisregard),0))
 
-      temp$FTcopay<-NA
-
-      temp$FTcopay[temp$income>=0 & temp$income<=temp$Bin1Max]<-temp$CopayBin1[temp$income>=0 & temp$income<=temp$Bin1Max]
-      temp$FTcopay[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]<-temp$CopayBin2[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]
-      temp$FTcopay[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]<-temp$CopayBin3[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]
-      temp$FTcopay[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]<-temp$CopayBin4[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]
-      temp$FTcopay[temp$income>temp$Bin4Max & temp$income<=temp$Bin5Max]<-temp$CopayBin5[temp$income>temp$Bin4Max & temp$income<=temp$Bin5Max]
-      temp$FTcopay[temp$income>temp$Bin5Max & temp$income<=temp$Bin6Max]<-temp$CopayBin6[temp$income>temp$Bin5Max & temp$income<=temp$Bin6Max]
-      temp$FTcopay[temp$income>temp$Bin6Max & temp$income<=temp$Bin7Max]<-temp$CopayBin7[temp$income>temp$Bin6Max & temp$income<=temp$Bin7Max]
-      temp$FTcopay[temp$income>temp$Bin7Max & temp$income<=temp$Bin8Max]<-temp$CopayBin8[temp$income>temp$Bin7Max & temp$income<=temp$Bin8Max]
-      temp$FTcopay[temp$income>temp$Bin8Max & temp$income<=temp$Bin9Max]<-temp$CopayBin9[temp$income>temp$Bin8Max & temp$income<=temp$Bin9Max]
-      temp$FTcopay[temp$income>temp$Bin9Max & temp$income<=temp$Bin10Max]<-temp$CopayBin10[temp$income>temp$Bin9Max & temp$income<=temp$Bin10Max]
-      temp$FTcopay[temp$income>temp$Bin10Max & temp$income<=temp$Bin11Max]<-temp$CopayBin11[temp$income>temp$Bin10Max & temp$income<=temp$Bin11Max]
-      temp$FTcopay[temp$income>temp$Bin11Max & temp$income<=temp$Bin12Max]<-temp$CopayBin12[temp$income>temp$Bin11Max & temp$income<=temp$Bin12Max]
-      temp$FTcopay[temp$income>temp$Bin12Max & temp$income<=temp$Bin13Max]<-temp$CopayBin13[temp$income>temp$Bin12Max & temp$income<=temp$Bin13Max]
-      temp$FTcopay[temp$income>temp$Bin13Max & temp$income<=temp$Bin14Max]<-temp$CopayBin14[temp$income>temp$Bin13Max & temp$income<=temp$Bin14Max]
-      temp$FTcopay[temp$income>temp$Bin14Max & temp$income<=temp$Bin15Max]<-temp$CopayBin15[temp$income>temp$Bin14Max & temp$income<=temp$Bin15Max]
-      temp$FTcopay[temp$income>temp$Bin15Max & temp$income<=temp$Bin16Max]<-temp$CopayBin16[temp$income>temp$Bin15Max & temp$income<=temp$Bin16Max]
-      temp$FTcopay[temp$income>temp$Bin16Max & temp$income<=temp$Bin17Max]<-temp$CopayBin17[temp$income>temp$Bin16Max & temp$income<=temp$Bin17Max]
-      temp$FTcopay[temp$income>temp$Bin17Max & temp$income<=temp$Bin18Max]<-temp$CopayBin18[temp$income>temp$Bin17Max & temp$income<=temp$Bin18Max]
-      temp$FTcopay[temp$income>temp$Bin18Max & temp$income<=temp$Bin19Max]<-temp$CopayBin19[temp$income>temp$Bin18Max & temp$income<=temp$Bin19Max]
-      temp$FTcopay[temp$income>temp$Bin19Max & temp$income<=temp$Bin20Max]<-temp$CopayBin20[temp$income>temp$Bin19Max & temp$income<=temp$Bin20Max]
-      temp$FTcopay[temp$income>temp$Bin20Max & temp$income<=temp$Bin21Max]<-temp$CopayBin21[temp$income>temp$Bin20Max & temp$income<=temp$Bin21Max]
-      temp$FTcopay[temp$income>temp$Bin21Max & temp$income<=temp$Bin22Max]<-temp$CopayBin22[temp$income>temp$Bin21Max & temp$income<=temp$Bin22Max]
-      temp$FTcopay[temp$income>temp$Bin22Max & temp$income<=temp$Bin23Max]<-temp$CopayBin23[temp$income>temp$Bin22Max & temp$income<=temp$Bin23Max]
-      temp$FTcopay[temp$income>temp$Bin23Max & temp$income<=temp$Bin24Max]<-temp$CopayBin24[temp$income>temp$Bin23Max & temp$income<=temp$Bin24Max]
-      temp$FTcopay[temp$income>temp$Bin24Max & temp$income<=temp$Bin25Max]<-temp$CopayBin25[temp$income>temp$Bin24Max & temp$income<=temp$Bin25Max]
-      temp$FTcopay[temp$income>temp$Bin25Max & temp$income<=temp$Bin26Max]<-temp$CopayBin26[temp$income>temp$Bin25Max & temp$income<=temp$Bin26Max]
-      temp$FTcopay[temp$income>temp$Bin26Max & temp$income<=temp$Bin27Max]<-temp$CopayBin27[temp$income>temp$Bin26Max & temp$income<=temp$Bin27Max]
-      temp$FTcopay[temp$income>temp$Bin27Max & temp$income<=temp$Bin28Max]<-temp$CopayBin28[temp$income>temp$Bin27Max & temp$income<=temp$Bin28Max]
-      temp$FTcopay[temp$income>temp$Bin28Max & temp$income<=temp$Bin29Max]<-temp$CopayBin29[temp$income>temp$Bin28Max & temp$income<=temp$Bin29Max]
-      temp$FTcopay[temp$income>temp$Bin29Max & temp$income<=temp$Bin30Max]<-temp$CopayBin30[temp$income>temp$Bin29Max & temp$income<=temp$Bin30Max]
-      temp$FTcopay[temp$income>temp$Bin30Max & temp$income<=temp$Bin31Max]<-temp$CopayBin31[temp$income>temp$Bin30Max & temp$income<=temp$Bin31Max]
-      temp$FTcopay[temp$income>temp$Bin31Max & temp$income<=temp$Bin32Max]<-temp$CopayBin32[temp$income>temp$Bin31Max & temp$income<=temp$Bin32Max]
-      temp$FTcopay[temp$income>temp$Bin32Max & temp$income<=temp$Bin33Max]<-temp$CopayBin33[temp$income>temp$Bin32Max & temp$income<=temp$Bin33Max]
-      temp$FTcopay[temp$income>temp$Bin33Max & temp$income<=temp$Bin34Max]<-temp$CopayBin34[temp$income>temp$Bin33Max & temp$income<=temp$Bin34Max]
-      temp$FTcopay[temp$income>temp$Bin34Max & temp$income<=temp$Bin35Max]<-temp$CopayBin35[temp$income>temp$Bin34Max & temp$income<=temp$Bin35Max]
-      temp$FTcopay[temp$income>temp$Bin35Max & temp$income<=temp$Bin36Max]<-temp$CopayBin36[temp$income>temp$Bin35Max & temp$income<=temp$Bin36Max]
-      temp$FTcopay[temp$income>temp$Bin36Max & temp$income<=temp$Bin37Max]<-temp$CopayBin37[temp$income>temp$Bin36Max & temp$income<=temp$Bin37Max]
-      temp$FTcopay[temp$income>temp$Bin37Max & temp$income<=temp$Bin38Max]<-temp$CopayBin38[temp$income>temp$Bin37Max & temp$income<=temp$Bin38Max]
-      temp$FTcopay[temp$income>temp$Bin38Max & temp$income<=temp$Bin39Max]<-temp$CopayBin39[temp$income>temp$Bin38Max & temp$income<=temp$Bin39Max]
-      temp$FTcopay[temp$income>temp$Bin39Max & temp$income<=temp$Bin40Max]<-temp$CopayBin40[temp$income>temp$Bin39Max & temp$income<=temp$Bin40Max]
-      temp$FTcopay[temp$income>temp$Bin40Max & temp$income<=temp$Bin41Max]<-temp$CopayBin41[temp$income>temp$Bin40Max & temp$income<=temp$Bin41Max]
+      temp$FTcopay<-function.CCDFbinCopay(temp)
       # Apply asset test
       subset<-temp$totalassets > temp$AssetTest
       temp$FTcopay[subset]<-NA_real_
@@ -7139,7 +6968,7 @@ function.CCDFcopay<-function(data
       # Step 2: Calculate total copays
       #----------------------------------
       # Calculate total copay (12 months needed)
-      temp$totcopay<-temp$FTcopay#*12
+      temp$totcopay<-temp$FTcopay*12 # the sheet's copays are monthly
 
       # Set copay to zero if no children
       temp$totcopay[temp$numkidsincare0to4+temp$numkidsincare5to12==0]<-0
@@ -7173,22 +7002,17 @@ function.CCDFcopay<-function(data
       # Step 1: Assign copays
       #----------------------------------
       #temp<-left_join(temp, ccdfData_NY, by=c("ruleYear", "stateFIPS", "AKorHI", "famsize", "countyortownName"))
-      temp<-left_join(temp, ccdfData_NY, by=c("ruleYear", "stateFIPS", "AKorHI", "famsize"))
+      temp<-function.CCDFjoinByYear(temp, ccdfData_NY, c("ruleYear", "stateFIPS", "AKorHI", "famsize"), "countyortownName") # county key only for rule years whose rows carry counties (statewide since 2026-11-20)
       # Adjust for the income disregard
       temp$income<-rowMaxs(cbind((temp$income-12*temp$IncomeDisregard),0))
 
 
-      temp$weeklyCopay<-NA
-      
-      # No copay - just share of income which is already assigned
-      # Calculate weekly copay
-      # Can't pay more than the total remaining expenses
-      #temp$weeklyCopay<-temp$PercentofIncome*(data$income-data$SIS)/52
-      temp$weeklyCopay<-(temp$PercentofIncome*temp$income)/52
+      # Copay = PercentofIncome x (income - SIS), the formula the sheet carries in all rule years
+      # (no income bins)
+      temp$weeklyCopay<-temp$PercentofIncome*(temp$income-temp$SIS)/52 # 1% of gross income above the SIS (OCFS, 6/1/2026-5/31/2027); restored 2026-12-01
       temp$weeklyCopay[temp$weeklyCopay<0]<-0 #replace negative values w/ 0 (income - sis can be neg if income is below FPL)
       temp$weeklyCopay[temp$income>temp$ContinuousEligibility]<-NA # Not eligible
 
-     
       # Apply asset test
       subset<-temp$totalassets > temp$AssetTest
 
@@ -7233,7 +7057,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==39,]
 
-
+      
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -7338,7 +7162,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==40,]
 
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -7447,7 +7271,7 @@ function.CCDFcopay<-function(data
 
       temp <- data[data$stateFIPS==42,]
 
-
+     
       #
       #----------------------------------
       # Step 1: Assign copays
@@ -7459,66 +7283,7 @@ function.CCDFcopay<-function(data
       temp[is.na(temp)] <- 0
       #temp$income<-temp$income-12*temp$IncomeDisregard
 
-      temp$FTcopay<-NA
-
-      temp$FTcopay[temp$income>=0 & temp$income<=temp$Bin1Max]<-temp$CopayBin1[temp$income>=0 & temp$income<=temp$Bin1Max]
-      temp$FTcopay[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]<-temp$CopayBin2[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]
-      temp$FTcopay[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]<-temp$CopayBin3[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]
-      temp$FTcopay[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]<-temp$CopayBin4[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]
-      temp$FTcopay[temp$income>temp$Bin4Max & temp$income<=temp$Bin5Max]<-temp$CopayBin5[temp$income>temp$Bin4Max & temp$income<=temp$Bin5Max]
-      temp$FTcopay[temp$income>temp$Bin5Max & temp$income<=temp$Bin6Max]<-temp$CopayBin6[temp$income>temp$Bin5Max & temp$income<=temp$Bin6Max]
-      temp$FTcopay[temp$income>temp$Bin6Max & temp$income<=temp$Bin7Max]<-temp$CopayBin7[temp$income>temp$Bin6Max & temp$income<=temp$Bin7Max]
-      temp$FTcopay[temp$income>temp$Bin7Max & temp$income<=temp$Bin8Max]<-temp$CopayBin8[temp$income>temp$Bin7Max & temp$income<=temp$Bin8Max]
-      temp$FTcopay[temp$income>temp$Bin8Max & temp$income<=temp$Bin9Max]<-temp$CopayBin9[temp$income>temp$Bin8Max & temp$income<=temp$Bin9Max]
-      temp$FTcopay[temp$income>temp$Bin9Max & temp$income<=temp$Bin10Max]<-temp$CopayBin10[temp$income>temp$Bin9Max & temp$income<=temp$Bin10Max]
-      temp$FTcopay[temp$income>temp$Bin10Max & temp$income<=temp$Bin11Max]<-temp$CopayBin11[temp$income>temp$Bin10Max & temp$income<=temp$Bin11Max]
-      temp$FTcopay[temp$income>temp$Bin11Max & temp$income<=temp$Bin12Max]<-temp$CopayBin12[temp$income>temp$Bin11Max & temp$income<=temp$Bin12Max]
-      temp$FTcopay[temp$income>temp$Bin12Max & temp$income<=temp$Bin13Max]<-temp$CopayBin13[temp$income>temp$Bin12Max & temp$income<=temp$Bin13Max]
-      temp$FTcopay[temp$income>temp$Bin13Max & temp$income<=temp$Bin14Max]<-temp$CopayBin14[temp$income>temp$Bin13Max & temp$income<=temp$Bin14Max]
-      temp$FTcopay[temp$income>temp$Bin14Max & temp$income<=temp$Bin15Max]<-temp$CopayBin15[temp$income>temp$Bin14Max & temp$income<=temp$Bin15Max]
-      temp$FTcopay[temp$income>temp$Bin15Max & temp$income<=temp$Bin16Max]<-temp$CopayBin16[temp$income>temp$Bin15Max & temp$income<=temp$Bin16Max]
-      temp$FTcopay[temp$income>temp$Bin16Max & temp$income<=temp$Bin17Max]<-temp$CopayBin17[temp$income>temp$Bin16Max & temp$income<=temp$Bin17Max]
-      temp$FTcopay[temp$income>temp$Bin17Max & temp$income<=temp$Bin18Max]<-temp$CopayBin18[temp$income>temp$Bin17Max & temp$income<=temp$Bin18Max]
-      temp$FTcopay[temp$income>temp$Bin18Max & temp$income<=temp$Bin19Max]<-temp$CopayBin19[temp$income>temp$Bin18Max & temp$income<=temp$Bin19Max]
-      temp$FTcopay[temp$income>temp$Bin19Max & temp$income<=temp$Bin20Max]<-temp$CopayBin20[temp$income>temp$Bin19Max & temp$income<=temp$Bin20Max]
-      temp$FTcopay[temp$income>temp$Bin20Max & temp$income<=temp$Bin21Max]<-temp$CopayBin21[temp$income>temp$Bin20Max & temp$income<=temp$Bin21Max]
-      temp$FTcopay[temp$income>temp$Bin21Max & temp$income<=temp$Bin22Max]<-temp$CopayBin22[temp$income>temp$Bin21Max & temp$income<=temp$Bin22Max]
-      temp$FTcopay[temp$income>temp$Bin22Max & temp$income<=temp$Bin23Max]<-temp$CopayBin23[temp$income>temp$Bin22Max & temp$income<=temp$Bin23Max]
-      temp$FTcopay[temp$income>temp$Bin23Max & temp$income<=temp$Bin24Max]<-temp$CopayBin24[temp$income>temp$Bin23Max & temp$income<=temp$Bin24Max]
-      temp$FTcopay[temp$income>temp$Bin24Max & temp$income<=temp$Bin25Max]<-temp$CopayBin25[temp$income>temp$Bin24Max & temp$income<=temp$Bin25Max]
-      temp$FTcopay[temp$income>temp$Bin25Max & temp$income<=temp$Bin26Max]<-temp$CopayBin26[temp$income>temp$Bin25Max & temp$income<=temp$Bin26Max]
-      temp$FTcopay[temp$income>temp$Bin26Max & temp$income<=temp$Bin27Max]<-temp$CopayBin27[temp$income>temp$Bin26Max & temp$income<=temp$Bin27Max]
-      temp$FTcopay[temp$income>temp$Bin27Max & temp$income<=temp$Bin28Max]<-temp$CopayBin28[temp$income>temp$Bin27Max & temp$income<=temp$Bin28Max]
-      temp$FTcopay[temp$income>temp$Bin28Max & temp$income<=temp$Bin29Max]<-temp$CopayBin29[temp$income>temp$Bin28Max & temp$income<=temp$Bin29Max]
-      temp$FTcopay[temp$income>temp$Bin29Max & temp$income<=temp$Bin30Max]<-temp$CopayBin30[temp$income>temp$Bin29Max & temp$income<=temp$Bin30Max]
-      temp$FTcopay[temp$income>temp$Bin30Max & temp$income<=temp$Bin31Max]<-temp$CopayBin31[temp$income>temp$Bin30Max & temp$income<=temp$Bin31Max]
-      temp$FTcopay[temp$income>temp$Bin31Max & temp$income<=temp$Bin32Max]<-temp$CopayBin32[temp$income>temp$Bin31Max & temp$income<=temp$Bin32Max]
-      temp$FTcopay[temp$income>temp$Bin32Max & temp$income<=temp$Bin33Max]<-temp$CopayBin33[temp$income>temp$Bin32Max & temp$income<=temp$Bin33Max]
-      temp$FTcopay[temp$income>temp$Bin33Max & temp$income<=temp$Bin34Max]<-temp$CopayBin34[temp$income>temp$Bin33Max & temp$income<=temp$Bin34Max]
-      temp$FTcopay[temp$income>temp$Bin34Max & temp$income<=temp$Bin35Max]<-temp$CopayBin35[temp$income>temp$Bin34Max & temp$income<=temp$Bin35Max]
-      temp$FTcopay[temp$income>temp$Bin35Max & temp$income<=temp$Bin36Max]<-temp$CopayBin36[temp$income>temp$Bin35Max & temp$income<=temp$Bin36Max]
-      temp$FTcopay[temp$income>temp$Bin36Max & temp$income<=temp$Bin37Max]<-temp$CopayBin37[temp$income>temp$Bin36Max & temp$income<=temp$Bin37Max]
-      temp$FTcopay[temp$income>temp$Bin37Max & temp$income<=temp$Bin38Max]<-temp$CopayBin38[temp$income>temp$Bin37Max & temp$income<=temp$Bin38Max]
-      temp$FTcopay[temp$income>temp$Bin38Max & temp$income<=temp$Bin39Max]<-temp$CopayBin39[temp$income>temp$Bin38Max & temp$income<=temp$Bin39Max]
-      temp$FTcopay[temp$income>temp$Bin39Max & temp$income<=temp$Bin40Max]<-temp$CopayBin40[temp$income>temp$Bin39Max & temp$income<=temp$Bin40Max]
-      temp$FTcopay[temp$income>temp$Bin40Max & temp$income<=temp$Bin41Max]<-temp$CopayBin41[temp$income>temp$Bin40Max & temp$income<=temp$Bin41Max]
-      temp$FTcopay[temp$income>temp$Bin41Max & temp$income<=temp$Bin42Max]<-temp$CopayBin42[temp$income>temp$Bin41Max & temp$income<=temp$Bin42Max]
-      temp$FTcopay[temp$income>temp$Bin42Max & temp$income<=temp$Bin43Max]<-temp$CopayBin43[temp$income>temp$Bin42Max & temp$income<=temp$Bin43Max]
-      temp$FTcopay[temp$income>temp$Bin43Max & temp$income<=temp$Bin44Max]<-temp$CopayBin44[temp$income>temp$Bin43Max & temp$income<=temp$Bin44Max]
-      temp$FTcopay[temp$income>temp$Bin44Max & temp$income<=temp$Bin45Max]<-temp$CopayBin45[temp$income>temp$Bin44Max & temp$income<=temp$Bin45Max]
-      temp$FTcopay[temp$income>temp$Bin45Max & temp$income<=temp$Bin46Max]<-temp$CopayBin46[temp$income>temp$Bin45Max & temp$income<=temp$Bin46Max]
-      temp$FTcopay[temp$income>temp$Bin46Max & temp$income<=temp$Bin47Max]<-temp$CopayBin47[temp$income>temp$Bin46Max & temp$income<=temp$Bin47Max]
-      temp$FTcopay[temp$income>temp$Bin47Max & temp$income<=temp$Bin48Max]<-temp$CopayBin48[temp$income>temp$Bin47Max & temp$income<=temp$Bin48Max]
-      temp$FTcopay[temp$income>temp$Bin48Max & temp$income<=temp$Bin49Max]<-temp$CopayBin49[temp$income>temp$Bin48Max & temp$income<=temp$Bin49Max]
-      temp$FTcopay[temp$income>temp$Bin49Max & temp$income<=temp$Bin50Max]<-temp$CopayBin50[temp$income>temp$Bin49Max & temp$income<=temp$Bin50Max]
-      temp$FTcopay[temp$income>temp$Bin50Max & temp$income<=temp$Bin51Max]<-temp$CopayBin51[temp$income>temp$Bin50Max & temp$income<=temp$Bin51Max]
-      temp$FTcopay[temp$income>temp$Bin51Max & temp$income<=temp$Bin52Max]<-temp$CopayBin52[temp$income>temp$Bin51Max & temp$income<=temp$Bin52Max]
-      temp$FTcopay[temp$income>temp$Bin52Max & temp$income<=temp$Bin53Max]<-temp$CopayBin53[temp$income>temp$Bin52Max & temp$income<=temp$Bin53Max]
-      temp$FTcopay[temp$income>temp$Bin53Max & temp$income<=temp$Bin54Max]<-temp$CopayBin54[temp$income>temp$Bin53Max & temp$income<=temp$Bin54Max]
-      temp$FTcopay[temp$income>temp$Bin54Max & temp$income<=temp$Bin55Max]<-temp$CopayBin55[temp$income>temp$Bin54Max & temp$income<=temp$Bin55Max]
-      temp$FTcopay[temp$income>temp$Bin55Max & temp$income<=temp$Bin56Max]<-temp$CopayBin56[temp$income>temp$Bin55Max & temp$income<=temp$Bin56Max]
-      temp$FTcopay[temp$income>temp$Bin56Max & temp$income<=temp$Bin57Max]<-temp$CopayBin57[temp$income>temp$Bin56Max & temp$income<=temp$Bin57Max]
-      temp$FTcopay[temp$income>temp$Bin57Max & temp$income<=temp$Bin58Max]<-temp$CopayBin58[temp$income>temp$Bin57Max & temp$income<=temp$Bin58Max]
+      temp$FTcopay<-function.CCDFbinCopay(temp)
 
 
       # Apply asset test
@@ -7558,7 +7323,7 @@ function.CCDFcopay<-function(data
 
       temp <- data[data$stateFIPS==44,]
 
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -7610,7 +7375,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==45,]
 
-
+    
       #
       #----------------------------------
       # Step 1: Assign copays
@@ -7665,7 +7430,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==46,]
 
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -7735,7 +7500,7 @@ function.CCDFcopay<-function(data
       #temp$numkidsInCare<-temp$numkidsincare0to4
       temp$numkidsInCare<-temp$numkidsincare0to4+temp$numkidsincare5to12
 
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -7745,10 +7510,10 @@ function.CCDFcopay<-function(data
       temp$income<-rowMaxs(cbind((temp$income-12*temp$IncomeDisregard),0))
 
       temp$FTcopay<-NA
-
-      # policy changed so that copay is equal to 5% of income
+      
+      # Copay is a share of gross income (CopayBin1 = 0.05 per the TDHS chart), applied while income is within bin 1
       temp$FTcopay[temp$income>=0 & temp$income<=temp$Bin1Max]<-temp$CopayBin1[temp$income>=0 & temp$income<=temp$Bin1Max]
-
+     
       # Apply asset test
       subset<-temp$totalassets > temp$AssetTest
       temp$FTcopay[subset]<-NA_real_
@@ -7760,7 +7525,7 @@ function.CCDFcopay<-function(data
       # Initialize
 
       temp$totcopay<-NA
-      temp$totcopay <- temp$income*.05
+      temp$totcopay <- temp$income*as.numeric(temp$FTcopay) # share read from the sheet (was hard-coded .05 until 2026-12-01)
 
       temp$totcopay[temp$numkidsincare0to4+temp$numkidsincare5to12==0]<-0
 
@@ -7784,6 +7549,7 @@ function.CCDFcopay<-function(data
       data$childcare.overage[data$stateFIPS==47]<-temp$childcare.overage
       data$totcopay[data$stateFIPS==47]<-temp$totcopay
       data$InitialEligibility[data$stateFIPS==47]<-temp$InitialEligibility.y
+
     }
 
 
@@ -7796,7 +7562,7 @@ function.CCDFcopay<-function(data
     # 2nd+ kids in care have reduced price
     if(48 %in% unique(data$stateFIPS)){
       temp<-data[data$stateFIPS==48,]
-
+ 
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -7819,7 +7585,7 @@ function.CCDFcopay<-function(data
       temp$FTcopay.FirstChild[temp$income>temp$Bin7Max & temp$income<=temp$Bin8Max]<-temp$CopayBin8.FirstChild[temp$income>temp$Bin7Max & temp$income<=temp$Bin8Max]
       temp$FTcopay.FirstChild[temp$income>temp$Bin8Max & temp$income<=temp$Bin9Max]<-temp$CopayBin9.FirstChild[temp$income>temp$Bin8Max & temp$income<=temp$Bin9Max]
 
-      temp$FTcopay.AdditionalChild[temp$income>0 & temp$income<=temp$Bin1Max]<-temp$CopayBin1.AdditionalChild[temp$income>0 & temp$income<=temp$Bin1Max]
+      temp$FTcopay.AdditionalChild[temp$income>=0 & temp$income<=temp$Bin1Max]<-temp$CopayBin1.AdditionalChild[temp$income>=0 & temp$income<=temp$Bin1Max]
       temp$FTcopay.AdditionalChild[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]<-temp$CopayBin2.AdditionalChild[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]
       temp$FTcopay.AdditionalChild[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]<-temp$CopayBin3.AdditionalChild[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]
       temp$FTcopay.AdditionalChild[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]<-temp$CopayBin4.AdditionalChild[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]
@@ -7887,7 +7653,7 @@ function.CCDFcopay<-function(data
 
       temp$numkidsInCare<-temp$numkidsincare0to4+temp$numkidsincare5to12
 
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -7895,7 +7661,7 @@ function.CCDFcopay<-function(data
 
       # Adjust for the income disregard
       temp$income<-rowMaxs(cbind((temp$income-12*temp$IncomeDisregard),0))
-
+      
       temp$FTcopay<-NA
 
       temp$FTcopay[temp$income>=0 & temp$income<=temp$Bin1Max]<-temp$CopayBin1[temp$income>=0 & temp$income<=temp$Bin1Max]
@@ -7954,7 +7720,7 @@ function.CCDFcopay<-function(data
       #
       #if(temp$ruleYear < 2022){
 
-
+     
       temp<-left_join(temp, providercost_VT, by=c("stateFIPS", "ruleYear"))
 
       # Determine Expense based on Age of Children
@@ -8170,10 +7936,10 @@ function.CCDFcopay<-function(data
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
-
+     
       temp<-left_join(temp, ccdfData_VT, by=c("stateFIPS", "famsize", "ruleYear"))
 
-
+     
 
       temp$FTcopay<-NA
 
@@ -8253,7 +8019,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==51,]
 
-
+    
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -8314,7 +8080,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==53,]
 
-
+    
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -8382,7 +8148,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==54,]
 
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -8451,7 +8217,7 @@ function.CCDFcopay<-function(data
 
       temp<-data[data$stateFIPS==56,]
 
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -8514,7 +8280,7 @@ function.CCDFcopay<-function(data
 
       temp$numkidsInCare<-temp$numkidsincare0to4+temp$numkidsincare5to12
 
-
+     
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -8590,7 +8356,7 @@ function.CCDFcopay<-function(data
       data$totcopay[data$stateFIPS==55]<-temp$totcopay
       data$InitialEligibility[data$stateFIPS==55]<-temp$InitialEligibility.y
     }
-
+ 
     # Final Calculation ----
     data$totcopay<-as.numeric(data$totcopay)
 
@@ -11114,7 +10880,6 @@ function.CCDFcopay<-function(data
 
       temp$numkidsInCare<-temp$numkidsincare0to4+temp$numkidsincare5to12
 
-      test <<- temp 
       #----------------------------------
       # Step 1: Assign copays
       #----------------------------------
@@ -11855,7 +11620,7 @@ function.CCDFcopay<-function(data
       temp$FTcopay.FirstChild[temp$income>temp$Bin7Max & temp$income<=temp$Bin8Max]<-temp$CopayBin8.FirstChild[temp$income>temp$Bin7Max & temp$income<=temp$Bin8Max]
       temp$FTcopay.FirstChild[temp$income>temp$Bin8Max & temp$income<=temp$Bin9Max]<-temp$CopayBin9.FirstChild[temp$income>temp$Bin8Max & temp$income<=temp$Bin9Max]
 
-      temp$FTcopay.AdditionalChild[temp$income>0 & temp$income<=temp$Bin1Max]<-temp$CopayBin1.AdditionalChild[temp$income>0 & temp$income<=temp$Bin1Max]
+      temp$FTcopay.AdditionalChild[temp$income>=0 & temp$income<=temp$Bin1Max]<-temp$CopayBin1.AdditionalChild[temp$income>=0 & temp$income<=temp$Bin1Max]
       temp$FTcopay.AdditionalChild[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]<-temp$CopayBin2.AdditionalChild[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]
       temp$FTcopay.AdditionalChild[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]<-temp$CopayBin3.AdditionalChild[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]
       temp$FTcopay.AdditionalChild[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]<-temp$CopayBin4.AdditionalChild[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]
