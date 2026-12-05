@@ -1379,6 +1379,10 @@ function.CCDFcopay<-function(data
     subset<-temp$totalassets > temp$AssetTest
     temp$FTcopay[subset]<-NA_real_
 
+    #apply income test
+    subset<-temp$income > temp$InitialEligibility.y
+    temp$FTcopay[subset]<-NA_real_
+
     #----------------------------------
     # Step 2: Calculate total copays
     #----------------------------------
@@ -3975,8 +3979,8 @@ function.CCDFcopay<-function(data
 
   # VIRGINIA ----
   # Description:
-  # Copay is a percentage of total income
-  # Weekly frequency
+  # Fixed copay per family (dollar bins on FPL / 85% SMI); statewide since 2026-12-03 (county dimension dropped)
+  # Monthly frequency
   if(51 %in% unique(data$stateFIPS)){ # make sure that state is in the list
 
     ccdfData_VA$stateFIPS <- 51
@@ -3988,7 +3992,7 @@ function.CCDFcopay<-function(data
     # Step 1: Assign copays
     #----------------------------------
 
-    temp<-left_join(temp, ccdfData_VA, by=c("ruleYear", "stateFIPS", "AKorHI", "famsize", "countyortownName"))
+    temp<-function.CCDFjoinByYear(temp, ccdfData_VA, c("ruleYear", "stateFIPS", "AKorHI", "famsize"), "countyortownName") # county key only for rule years whose rows carry counties (statewide since 2026-12-03)
 
     # Adjust for the income disregard
     temp$income<-rowMaxs(cbind((temp$income-12*temp$IncomeDisregard),0))
@@ -8011,8 +8015,8 @@ function.CCDFcopay<-function(data
 
     # VIRGINIA ----
     # Description:
-    # Copay is a percentage of total income
-    # Weekly frequency
+    # Fixed copay per child (July 1, 2025 scale: dollar bins on FPL / 85% SMI), up to 3 children,
+    # total capped at 5% of income; monthly frequency; statewide since 2026-12-03
     if(51 %in% unique(data$stateFIPS)){ # make sure that state is in the list
 
       ccdfData_VA$stateFIPS <- 51
@@ -8024,20 +8028,15 @@ function.CCDFcopay<-function(data
       # Step 1: Assign copays
       #----------------------------------
 
-      temp<-left_join(temp, ccdfData_VA, by=c("ruleYear", "stateFIPS", "AKorHI", "famsize", "countyortownName"))
+      temp<-function.CCDFjoinByYear(temp, ccdfData_VA, c("ruleYear", "stateFIPS", "AKorHI", "famsize"), "countyortownName") # county key only for rule years whose rows carry counties (statewide since 2026-12-03)
 
       # Adjust for the income disregard
       temp$income<-rowMaxs(cbind((temp$income-12*temp$IncomeDisregard),0))
 
-      temp$FTcopay<-NA
+      # Copay per child per month for each income bin (all bins on the sheet; bin 1 has
+      # threshold 0, so income $0 pays nothing)
+      temp$FTcopay<-function.CCDFbinCopay(temp)
 
-      temp$FTcopay[temp$income>=0 & temp$income<=temp$Bin1Max]<-temp$CopayBin1[temp$income>=0 & temp$income<=temp$Bin1Max]
-      temp$FTcopay[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]<-temp$CopayBin2[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]
-      temp$FTcopay[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]<-temp$CopayBin3[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]
-      temp$FTcopay[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]<-temp$CopayBin4[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]
-      # temp$FTcopay[temp$income>temp$Bin4Max & temp$income<=temp$Bin5Max]<-temp$CopayBin5[temp$income>temp$Bin4Max & temp$income<=temp$Bin5Max]
-      # temp$FTcopay[temp$income>temp$Bin5Max & temp$income<=temp$Bin6Max]<-temp$CopayBin6[temp$income>temp$Bin5Max & temp$income<=temp$Bin6Max]
-      #
       # Apply asset test
       subset<-temp$totalassets > temp$AssetTest
       temp$FTcopay[subset]<-NA_real_
@@ -8047,6 +8046,20 @@ function.CCDFcopay<-function(data
       #----------------------------------
 
       temp$totcopay<-temp$FTcopay*12
+
+      # July 1, 2025 scale: the copay is per child, for up to MaxChildrenCharged children in care,
+      # and the total may not exceed CopayCapShareOfIncome of annual income. Sheets without these
+      # columns (rule year 2025) keep the family copay.
+      if("MaxChildrenCharged" %in% names(temp)){
+        kidsCharged<-temp$numkidsincare0to4+temp$numkidsincare5to12
+        kidsCharged<-ifelse(is.na(temp$MaxChildrenCharged), 1, pmin(kidsCharged, temp$MaxChildrenCharged))
+        temp$totcopay<-temp$totcopay*kidsCharged
+      }
+      if("CopayCapShareOfIncome" %in% names(temp)){
+        capped<-which(!is.na(temp$CopayCapShareOfIncome) & !is.na(temp$totcopay))
+        temp$totcopay[capped]<-pmin(temp$totcopay[capped], temp$CopayCapShareOfIncome[capped]*temp$income[capped])
+      }
+
       temp$totcopay<-rowMins(cbind(temp$totcopay,temp$netexp.childcare))
 
       # Set copay to zero if no children
@@ -12046,8 +12059,8 @@ function.CCDFcopay<-function(data
 
     # VIRGINIA ----
     # Description:
-    # Copay is a percentage of total income
-    # Weekly frequency
+    # Fixed copay per child (July 1, 2025 scale: dollar bins on FPL / 85% SMI), up to 3 children,
+    # total capped at 5% of income; monthly frequency; statewide since 2026-12-03
     if(51 %in% unique(data$stateFIPS)){ # make sure that state is in the list
 
       ccdfData_VA$stateFIPS <- 51
@@ -12059,20 +12072,15 @@ function.CCDFcopay<-function(data
       # Step 1: Assign copays
       #----------------------------------
 
-      temp<-left_join(temp, ccdfData_VA, by=c("ruleYear", "stateFIPS", "AKorHI", "famsize", "countyortownName"))
+      temp<-function.CCDFjoinByYear(temp, ccdfData_VA, c("ruleYear", "stateFIPS", "AKorHI", "famsize"), "countyortownName") # county key only for rule years whose rows carry counties (statewide since 2026-12-03)
 
       # Adjust for the income disregard
       temp$income<-rowMaxs(cbind((temp$income-12*temp$IncomeDisregard),0))
 
-      temp$FTcopay<-NA
+      # Copay per child per month for each income bin (all bins on the sheet; bin 1 has
+      # threshold 0, so income $0 pays nothing)
+      temp$FTcopay<-function.CCDFbinCopay(temp)
 
-      temp$FTcopay[temp$income>=0 & temp$income<=temp$Bin1Max]<-temp$CopayBin1[temp$income>=0 & temp$income<=temp$Bin1Max]
-      temp$FTcopay[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]<-temp$CopayBin2[temp$income>temp$Bin1Max & temp$income<=temp$Bin2Max]
-      temp$FTcopay[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]<-temp$CopayBin3[temp$income>temp$Bin2Max & temp$income<=temp$Bin3Max]
-      temp$FTcopay[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]<-temp$CopayBin4[temp$income>temp$Bin3Max & temp$income<=temp$Bin4Max]
-      # temp$FTcopay[temp$income>temp$Bin4Max & temp$income<=temp$Bin5Max]<-temp$CopayBin5[temp$income>temp$Bin4Max & temp$income<=temp$Bin5Max]
-      # temp$FTcopay[temp$income>temp$Bin5Max & temp$income<=temp$Bin6Max]<-temp$CopayBin6[temp$income>temp$Bin5Max & temp$income<=temp$Bin6Max]
-      #
       # Apply asset test
       subset<-temp$totalassets > temp$AssetTest
       temp$FTcopay[subset]<-NA_real_
@@ -12082,6 +12090,20 @@ function.CCDFcopay<-function(data
       #----------------------------------
 
       temp$totcopay<-temp$FTcopay*12
+
+      # July 1, 2025 scale: the copay is per child, for up to MaxChildrenCharged children in care,
+      # and the total may not exceed CopayCapShareOfIncome of annual income. Sheets without these
+      # columns (rule year 2025) keep the family copay.
+      if("MaxChildrenCharged" %in% names(temp)){
+        kidsCharged<-temp$numkidsincare0to4+temp$numkidsincare5to12
+        kidsCharged<-ifelse(is.na(temp$MaxChildrenCharged), 1, pmin(kidsCharged, temp$MaxChildrenCharged))
+        temp$totcopay<-temp$totcopay*kidsCharged
+      }
+      if("CopayCapShareOfIncome" %in% names(temp)){
+        capped<-which(!is.na(temp$CopayCapShareOfIncome) & !is.na(temp$totcopay))
+        temp$totcopay[capped]<-pmin(temp$totcopay[capped], temp$CopayCapShareOfIncome[capped]*temp$income[capped])
+      }
+
       temp$totcopay<-rowMins(cbind(temp$totcopay,temp$netexp.childcare))
 
       # Set copay to zero if no children
