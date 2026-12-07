@@ -15,7 +15,7 @@ if (!exists("APPLY_FRSP")) APPLY_FRSP=FALSE
 function.createData<-function(inputs){
 
   # Process "locations" input
-  if(inputs$locations=="all"){ #include all counties
+  if(identical(inputs$locations, "all")){ #include all counties
     inputs$locations<-paste(table.countypop$countyortownName,table.countypop$stateAbbrev,sep=", ")
   } else{
     inputs$locations<-inputs$locations
