@@ -252,7 +252,7 @@ Parameter lookups repeatedly use combinations of:
 - time: `ruleYear` or `Year`;
 - geography: `stateFIPS`, `stateName`, `stateAbbrev`, `stcountyfips2010`, or
   `countyortownName`;
-- household: `famsize`, `numadults`, `numkids`, or `numkidsinCare`;
+- household: `famsize`, `numadults`, `numkids`, or `numkidsInCare`;
 - special geography: `AKorHI`; and
 - tax status: `FilingStatus` and number of qualifying children.
 
@@ -308,6 +308,21 @@ flowchart TB
 TANF and CCDF are separated because their state-specific branching is much
 larger than the other programs. Each is still exposed as one top-level function:
 `function.tanfBenefit(data)` and `function.CCDFcopay(data, contelig.ccdf)`.
+
+Inside `CCDF.R`:
+
+- `function.CCDFbinCopay` is the shared copay lookup for states whose sheets
+  change bin count between rule years (AK, MD, MN, ND, NV, PA). It reads
+  `Bin1Max..BinNMax` and returns each row's copay from the matching
+  `CopayBin<k>` column. Income above the last threshold stays `NA` (ineligible).
+- `function.CCDFjoinByYear` joins a state sheet when a key column
+  (`numkidsInCare`, `countyortownName`) is populated for some rule years and
+  `NA` for others, joining each rule year on the keys it carries. VA uses it
+  for its statewide (county-`NA`) rows.
+- A frozen `if(FALSE){ if(min(data$ruleYear)==2026){ ... } }` block near the
+  end of the file preserves the 2026 rules for when the live `>=2026` block
+  moves to 2027. It must stay an exact copy of the live block, so mirror any
+  live-block edit.
 
 ## Parameter architecture
 
